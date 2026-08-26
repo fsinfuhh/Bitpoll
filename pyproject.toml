@@ -39,7 +39,7 @@ dev = [
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "bitpoll.settings_test"
-python_files = ["test_*.py", "*_test.py"]
+python_files = ["test_*.py", "*_test.py", "tests_*.py"]
 testpaths = ["bitpoll"]
 addopts = "--strict-markers"
 markers = [

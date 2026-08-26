@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
     path('settings/', views.user_settings, name='settings'),
+    path('settings/export/', views.user_export, name='settings_export'),
     path('', views.index, name='index'),
     path('imprint/', views.imprint, name='imprint'),
     path('about/', views.about, name='about'),

@@ -286,8 +286,8 @@ class Vote(models.Model):
     name = models.CharField(max_length=80)
     anonymous = models.BooleanField(default=False)
     date_created = models.DateTimeField()
-    comment = models.TextField()
-    assigned_by = models.ForeignKey(BitpollUser, on_delete=models.CASCADE, null=True, related_name='assigning')
+    comment = models.TextField(blank=True)
+    assigned_by = models.ForeignKey(BitpollUser, on_delete=models.SET_NULL, null=True, related_name='assigning')
     poll = models.ForeignKey(Poll, on_delete=models.CASCADE, db_index=True)
     user = models.ForeignKey(BitpollUser, on_delete=models.CASCADE, null=True, blank=True)
 

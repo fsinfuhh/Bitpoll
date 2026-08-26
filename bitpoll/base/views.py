@@ -3,7 +3,7 @@ import string
 import random
 
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect
 from django.template.response import TemplateResponse
 from django.db.models import Q
@@ -11,6 +11,7 @@ from django.db import IntegrityError
 
 from bitpoll.base.autocomplete import autocomplete_users
 from bitpoll.base.models import BitpollUser
+from bitpoll.base.export import export_user_data
 from bitpoll.caldav.forms import DavCalendarForm
 from bitpoll.caldav.models import DavCalendar
 
@@ -182,3 +183,11 @@ def autocomplete(request):
         } for user in users]
     })
     return HttpResponse(result_json, content_type='application/json')
+
+
+@login_required
+def user_export(request):
+    data = export_user_data(request.user)
+    response = JsonResponse(data, json_dumps_params={'indent': 4})
+    response['Content-Disposition'] = 'attachment; filename="bitpoll_export.json"'
+    return response

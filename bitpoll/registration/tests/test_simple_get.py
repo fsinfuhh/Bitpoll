@@ -20,7 +20,7 @@ def url_args(url_name):
 def test_urls_without_login(client, url_name, arg_count):
     response = client.get(get_dynamic_url(url_args(url_name), url_name))
     match url_name:
-        case "registration_change_email" | "registration_account":
+        case "registration_change_email" | "registration_account" | "registration_delete_account":
             assert response.status_code == 302
         case _:
             assert response.status_code == 200

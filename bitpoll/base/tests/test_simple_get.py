@@ -12,7 +12,7 @@ URLS = get_module_urls("base")
 def test_urls_without_login(client, url_name, arg_count):
     response = client.get(get_dynamic_url([], url_name))
     match url_name:
-        case "settings" | "base_autocomplete":
+        case "settings" | "settings_export" | "base_autocomplete":
             assert response.status_code == 302
         case _:
             assert response.status_code == 200
