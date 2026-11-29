@@ -1,10 +1,52 @@
 name: deploy
 on:
   workflow_dispatch: {}
-  push:
-    branches:
-      - master
+  release:
+    types: [released]
 
 jobs:
+  test:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pytest
+
+  get-tag:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -n "$EVENT_TAG" ]; then
+            tag="$EVENT_TAG"
+          else
+            tag="$(gh api "repos/$REPO/releases/latest" --jq .tag_name)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
   build-container:
+    needs: [test, get-tag]
+    strategy:
+      matrix:
+        tag:
+          - ${{ needs.get-tag.outputs.tag }}
+          - latest
     uses: fsinfuhh/workflows/.github/workflows/build_image.yml@main
+    with:
+      image_base_name: "bitpoll"
+      image_tag: ${{ matrix.tag }}
