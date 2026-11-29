@@ -39,14 +39,20 @@ jobs:
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-  build-container:
+  build-version:
     needs: [test, get-tag]
-    strategy:
-      matrix:
-        tag:
-          - ${{ needs.get-tag.outputs.tag }}
-          - latest
+    permissions:
+      contents: read
+      packages: write
     uses: fsinfuhh/workflows/.github/workflows/build_image.yml@main
     with:
-      image_base_name: "bitpoll"
-      image_tag: ${{ matrix.tag }}
+      image_tag: ${{ needs.get-tag.outputs.tag }}
+
+  build-latest:
+    needs: build-version
+    permissions:
+      contents: read
+      packages: write
+    uses: fsinfuhh/workflows/.github/workflows/build_image.yml@main
+    with:
+      image_tag: latest
