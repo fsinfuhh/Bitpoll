@@ -1,3 +1,5 @@
+import ipaddress
+import socket
 from urllib.parse import quote_plus, urlparse, urlsplit, urlunsplit
 
 from django.conf import settings
@@ -119,4 +121,21 @@ class DavCalendarForm(ModelForm):
             raise forms.ValidationError(e.get_message(self.db_user.timezone))
         if DavCalendar.objects.filter(user=self.db_user).count() > 10:
             raise forms.ValidationError("Maximum count of calendars reached (10)")
+        url = cleaned_data.get('url')
+        if url and not _is_public_url(url):
+            raise forms.ValidationError(_("The calendar URL must point to a public host."))
         return cleaned_data
+
+
+def _is_public_url(url: str) -> bool:
+    parsed = urlsplit(url)
+    if not parsed.hostname:
+        return False
+    try:
+        infos = socket.getaddrinfo(parsed.hostname, parsed.port or (443 if parsed.scheme == 'https' else 80))
+    except (socket.gaierror, ValueError):
+        return False
+    for info in infos:
+        if not ipaddress.ip_address(info[4][0].split('%')[0]).is_global:
+            return False
+    return True
