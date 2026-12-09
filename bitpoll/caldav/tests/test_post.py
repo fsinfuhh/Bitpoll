@@ -34,6 +34,7 @@ def test_delete_calendar_post_deletes_calendar(client, calendar_data):
     assert not DavCalendar.objects.filter(pk=calendar.pk).exists()
 
 
+@pytest.mark.usefixtures("fake_dns")
 def test_create_calendar_post_saves_calendar(client, calendar_data, monkeypatch):
     user, _ = calendar_data
     client.force_login(user)

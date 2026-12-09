@@ -4,7 +4,8 @@ import pytest
 
 NAMES = {
     "public.example": "93.184.216.34",
-    "evil.example": "127.0.0.1",  # public-looking name, internal address
+    "new-calendar.example": "93.184.216.34",
+    "evil.example": "127.0.0.1",
 }
 
 
