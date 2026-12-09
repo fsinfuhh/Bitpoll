@@ -3,7 +3,6 @@ import pytest
 from bitpoll.caldav.models import DavCalendar
 from bitpoll.tests._base import get_dynamic_url, get_module_urls
 
-
 URLS = get_module_urls("caldav")
 
 
@@ -43,3 +42,12 @@ def test_urls_with_login(client, calendar_data, url_name, arg_count):
         case _:
             assert response.status_code == 200
 
+
+def test_change_calendar_rejects_internal_url(client, calendar_data, fake_dns):
+    user, _ = calendar_data
+    client.force_login(user)
+    # URLAuthWidget is a MultiWidget: url_0 = URL, url_1 = user, url_2 = password
+    data = {"url_0": "http://127.0.0.1/", "url_1": "", "url_2": "", "name": "x"}
+    response = client.post(get_dynamic_url([], "change_calendar"), data)
+    assert "url" in response.context["calendar_form"].errors
+    assert DavCalendar.objects.filter(user=user).count() == 1  # nothing new saved
