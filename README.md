@@ -49,7 +49,7 @@ mkdir -p run/{log,static,config}
 Get the example settings file and adapt it according to your needs:
 
 ```bash
-wget https://raw.githubusercontent.com/fsinfuhh/Bitpoll/master/bitpoll/settings_local.sample.py -O run/config/settings.py
+wget https://raw.githubusercontent.com/fsinfuhh/Bitpoll/master/bitpoll/settings_local.sample.py -O dockerfiles/config/settings.py
 ```
 
 It is important to change at least the database settings, secret key, and allowed hosts.
