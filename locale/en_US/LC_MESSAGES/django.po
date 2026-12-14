@@ -1652,7 +1652,7 @@ msgstr "Show score instead of percentage"
 
 #: bitpoll/poll/templates/poll/settings.html:140
 msgid "Sort results by:"
-msgstr "Ordina i risultati per:"
+msgstr "Sort results by:"
 
 #: bitpoll/poll/templates/poll/settings.html:146
 msgid ""
