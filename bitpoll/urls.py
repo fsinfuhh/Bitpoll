@@ -24,6 +24,7 @@ import django.conf.urls.i18n
 
 from bitpoll import settings
 
+
 urlpatterns = [
     path('poll/', include('bitpoll.poll.urls')),
     path('', include('bitpoll.base.urls')),
@@ -93,9 +94,14 @@ def handler500(request):
     except ImportError:
         pass
 
+    # Without Sentry the exception is still logged by Django (see the LOGGING
+    # configuration in bitpoll/settings.py). Show its reference id so users can
+    # tell administrators which log entry belongs to the problem.
+    error_id = getattr(request, 'bitpoll_error_id', None)
+
     return render(request, '500.html', status=500, context={
         'use_sentry': use_sentry,
         'sentry_dsn': sentry_dsn,
         'event_id': event_id,
+        'error_id': error_id,
     })
-

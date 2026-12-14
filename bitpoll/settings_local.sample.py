@@ -74,8 +74,24 @@ PIPELINE_LOCAL = {}
 #HOME_URL = "https://example.com"
 #HOME_URL_NAME = "Dashboard"
 
+## Outgoing mail server. Django defaults to localhost:25, which usually does
+## not exist inside a container. Configure your SMTP server here if Bitpoll
+## should send invitations, notifications or verification mails.
+#EMAIL_HOST = 'smtp.example.com'
+#EMAIL_PORT = 587
+#EMAIL_HOST_USER = 'bitpoll@example.com'
+#EMAIL_HOST_PASSWORD = '...'
+#EMAIL_USE_TLS = True
+#EMAIL_TIMEOUT = 10
+#DEFAULT_FROM_EMAIL = 'Bitpoll <bitpoll@example.com>'
+
 ## Test mail functionality by printing mails to console:
 ## EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+## Administrators receive an email for every server error (500). This requires
+## a working mail setup and is optional; errors are always written to the
+## container log / an optional log file.
+#ADMINS = [('Your Name', 'admin@example.com')]
 
 ## if the imprint URL is not empty use it as an link to the imprint, else use IMPRINT_TEXT
 #IMPRINT_URL = ""

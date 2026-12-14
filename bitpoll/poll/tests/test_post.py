@@ -219,6 +219,40 @@ def test_vote_post_creates_vote_and_votechoice(client, poll, choice, value):
     assert VoteChoice.objects.filter(vote=vote, choice=choice, value=value, comment="Vote comment").exists()
 
 
+def test_vote_post_succeeds_when_watch_notification_mail_fails(
+    client, poll, choice, value, monkeypatch, django_capture_on_commit_callbacks
+):
+    watcher = baker.make(
+        "base.BitpollUser", _fill_optional=True, username="watcher", email="watcher@example.com"
+    )
+    baker.make(PollWatch, poll=poll, user=watcher)
+
+    mail_attempts = []
+
+    def failing_send_mail(*args, **kwargs):
+        mail_attempts.append(args)
+        raise ConnectionRefusedError("mail server is not reachable")
+
+    monkeypatch.setattr("bitpoll.poll.models.send_mail", failing_send_mail)
+
+    data = {
+        str(choice.pk): str(value.pk),
+        f"comment_{choice.pk}": "",
+        "name": "",
+        "anonymous": "true",
+        "comment": "",
+    }
+
+    with django_capture_on_commit_callbacks(execute=True):
+        response = client.post(post_url("poll_vote", poll), data)
+
+    # A broken mail server must not roll back the vote or return a 500.
+    assert response.status_code == 302
+    assert mail_attempts
+    assert Vote.objects.filter(poll=poll).exists()
+    assert VoteChoice.objects.filter(choice=choice, value=value).exists()
+
+
 def test_vote_edit_post_replaces_votechoices(client, poll, choice, value, user):
     vote = baker.make(Vote, _fill_optional=True, poll=poll, user=user, comment="Old")
     old_choice = baker.make(Choice, _fill_optional=True, poll=poll, sort_key=1)

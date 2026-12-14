@@ -4,7 +4,7 @@
 {% block content %}
     <section class="section">
         <div class="container">
-            <h2>{% trans "Email address is invalid" %}</h2>
+            <h2>{% if unknown %}{% trans "Email address is invalid" %}{% else %}{% trans "Email could not be sent" %}{% endif %}</h2>
 
             <p>{% trans "The mailserver said:" %} {{ error_code }}: {{ error_msg }}</p>
         </div>

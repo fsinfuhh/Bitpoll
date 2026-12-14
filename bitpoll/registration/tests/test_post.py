@@ -46,6 +46,30 @@ def test_create_account_post_creates_user(client):
     assert user.check_password("SafePassword123!")
 
 
+def test_account_change_email_shows_error_page_when_mail_server_fails(client, monkeypatch):
+    user = baker.make(
+        "base.BitpollUser",
+        _fill_optional=True,
+        username="email-user",
+        email="old@example.com",
+    )
+    client.force_login(user)
+
+    def failing_send_mail(*args, **kwargs):
+        raise ConnectionRefusedError("mail server is not reachable")
+
+    monkeypatch.setattr("bitpoll.registration.views.send_mail", failing_send_mail)
+
+    response = client.post(
+        reverse("registration_account"),
+        {"form": "change_email", "email": "new@example.com"},
+    )
+
+    assert response.status_code == 200
+    user.refresh_from_db()
+    assert user.email == "old@example.com"
+
+
 def test_account_nickname_post_updates_user(client):
     user = baker.make("base.BitpollUser", _fill_optional=True, username="nickname-user")
     client.force_login(user)

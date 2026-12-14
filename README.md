@@ -100,7 +100,24 @@ uv run pytest
 
 ### Production
 
-In production Sentry is used for error reporting.
+Sentry is optional. Server errors are always logged with a traceback and a
+short error id to stderr, so they are visible in the container logs:
+
+```bash
+podman logs --tail 200 <container>
+# or
+docker logs --tail 200 <container>
+```
+
+If `/opt/log` (or `BITPOLL_LOG_DIR`) is writable by the application user, the
+same messages are also written to a rotating `bitpoll.log` there. The error id
+is shown on the 500 page and can be used by users when reporting a problem.
+
+Set `ADMINS` in `settings_local.py` to additionally receive error emails; this
+requires a working mail setup. The log level can be changed with
+`BITPOLL_LOG_LEVEL` (default: `INFO` for the `bitpoll` logger, `WARNING` for
+everything else).
+
 django-auth-ldap is used vor login via ldap
 uwsgi to serve the app
 
