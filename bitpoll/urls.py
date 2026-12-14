@@ -86,9 +86,9 @@ def handler500(request):
     event_id = None
     try:
         import sentry_sdk
-        if sentry_sdk.Hub.current.client:
+        if sentry_sdk.is_initialized():
             use_sentry = True
-            sentry_dsn = sentry_sdk.Hub.current.client.dsn
+            sentry_dsn = sentry_sdk.get_client().dsn
             event_id = sentry_sdk.last_event_id()
     except ImportError:
         pass
