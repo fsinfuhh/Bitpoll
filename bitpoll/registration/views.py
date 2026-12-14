@@ -1,3 +1,4 @@
+import logging
 from smtplib import SMTPRecipientsRefused
 
 from django.core import signing
@@ -22,6 +23,8 @@ from bitpoll.registration.forms import (RegisterForm,
                                         EmailChangeForm)
 
 TOKEN_MAX_AGE = 3600 * 24
+
+logger = logging.getLogger(__name__)
 
 
 def request_account(request):
@@ -187,16 +190,38 @@ def _send_mail_or_error_page(subject, content, address, request):
         if not unknown:
             error_email_content = u'{0}: {1}'.format(e.__class__.__name__,
                                                      repr(e.recipients))
-            send_mail(
-                _('Registration: Sending mail failed: {}').format(address),
-                error_email_content,
-                None,
-                [settings.TEAM_EMAIL])
+            try:
+                send_mail(
+                    _('Registration: Sending mail failed: {}').format(address),
+                    error_email_content,
+                    None,
+                    [settings.TEAM_EMAIL])
+            except Exception:
+                logger.exception(
+                    "Could not notify the team about a failed registration mail",
+                    extra={'request': request},
+                )
         return TemplateResponse(request, 'registration/email_error.html', {
             'unknown': unknown,
             'error_code': error_code,
             'error_msg': error_msg,
             'recipient': wrong_email
+        })
+    except Exception:
+        # Connection errors, timeouts and authentication problems with the
+        # mail server used to produce a 500 error. Show a proper error page and
+        # log the details for administrators instead.
+        logger.exception(
+            "Could not send email to %s",
+            address,
+            extra={'request': request},
+        )
+        return TemplateResponse(request, 'registration/email_error.html', {
+            'unknown': False,
+            'error_code': _('Mail server error'),
+            'error_msg': _('The email could not be sent. Please try again later '
+                           'or contact the administrators.'),
+            'recipient': address,
         })
 
     return redirect('registration_request_successful', address)
