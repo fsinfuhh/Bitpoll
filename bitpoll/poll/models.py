@@ -1,5 +1,5 @@
 import enum
-from smtplib import SMTPRecipientsRefused
+import logging
 from typing import Optional
 
 from django.contrib import messages
@@ -18,6 +18,8 @@ from bitpoll.base.models import BitpollUser
 from bitpoll.base.validators import validate_timezone
 from bitpoll.poll.util import DateTimePart, PartialDateTime, split_unescape
 from django.utils import translation
+
+logger = logging.getLogger(__name__)
 
 POLL_TYPES = (
     ('universal', 'Universal'),
@@ -343,31 +345,40 @@ class PollWatch(models.Model):
 
     def send(self, request, vote: Vote):
         old_lang = translation.get_language()
-        translation.activate(self.user.language)
-        link = reverse('poll', args=(self.poll.url,))
-        if vote.anonymous:
-            username = _("Anonymous")
-        elif vote.user:
-            username = vote.user.username
-        else:
-            username = vote.name
-        email_content = render_to_string('poll/mail_watch.txt', {
-            'receiver': self.user.username,
-            'user': username if self.poll.show_results == "complete" else _("by an user"),
-            'poll': self.poll.title,
-            'link': link,
-            'hide_participants': self.poll.hide_participants
-        })
         try:
+            translation.activate(self.user.language)
+            link = reverse('poll', args=(self.poll.url,))
+            if vote.anonymous:
+                username = _("Anonymous")
+            elif vote.user:
+                username = vote.user.username
+            else:
+                username = vote.name
+            email_content = render_to_string('poll/mail_watch.txt', {
+                'receiver': self.user.username,
+                'user': username if self.poll.show_results == "complete" else _("by an user"),
+                'poll': self.poll.title,
+                'link': link,
+                'hide_participants': self.poll.hide_participants
+            })
             send_mail(_("New votes for {}").format(self.poll.title), email_content, None,
                       [self.user.email])
-        except SMTPRecipientsRefused:
-            translation.activate(old_lang)
+        except Exception:
+            # A broken mail server must never make voting fail. Log the full
+            # traceback for administrators and tell the user that the
+            # notification could not be sent.
+            logger.exception(
+                "Could not send poll watch notification for poll %s to user %s",
+                self.poll_id,
+                self.user_id,
+                extra={'request': request},
+            )
             messages.error(
                 request, _("The mail server had an error sending the notification to {}").format(
                     self.user.username)
             )
-        translation.activate(old_lang)
+        finally:
+            translation.activate(old_lang)
 
     def __str__(self):
         return u'Pollwatch of Poll {} and User {}'.format(self.poll_id, self.user_id)

@@ -872,7 +872,15 @@ def vote(request, poll_url, vote_id=None):
                                 # todo eventuell eine transaktion drum machen? wegen falls das eventuell dazwischen abbricht?
                             else:
                                 for current_watch in current_poll.pollwatch_set.all():
-                                    current_watch.send(request=request, vote=current_vote)
+                                    # Send notifications only after the vote has
+                                    # been committed. Slow or broken mail
+                                    # servers must not keep the database
+                                    # transaction (and its locks) open.
+                                    transaction.on_commit(
+                                        lambda watch=current_watch: watch.send(
+                                            request=request, vote=current_vote
+                                        )
+                                    )
 
                             VoteChoice.objects.bulk_create(new_choices)
                             messages.success(request, _('Vote has been recorded'))

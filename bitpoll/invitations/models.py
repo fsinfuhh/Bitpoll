@@ -1,4 +1,4 @@
-from smtplib import SMTPRecipientsRefused
+import logging
 
 from django.contrib import messages
 from django.core.mail import send_mail
@@ -13,6 +13,8 @@ from bitpoll.base.models import BitpollUser
 from bitpoll.poll.models import Poll, Vote
 
 from datetime import timedelta
+
+logger = logging.getLogger(__name__)
 
 
 class Invitation(models.Model):
@@ -29,23 +31,31 @@ class Invitation(models.Model):
     def send(self, request):
         if (not self.last_email) or self.last_email + timedelta(hours=12) < now():  # TODO: TIMEDELTA mit config
             old_lang = translation.get_language()
-            translation.activate(self.user.language)
-            link = reverse('poll_vote', args=(self.poll.url,))  # TODO: hier direkt das poll oder das Vote?
-            email_content = render_to_string('invitations/mail_invite.txt', {
-                'receiver': self.user.username,
-                'creator': self.creator.username,
-                'link': link
-            })
             try:
+                translation.activate(self.user.language)
+                link = reverse('poll_vote', args=(self.poll.url,))  # TODO: hier direkt das poll oder das Vote?
+                email_content = render_to_string('invitations/mail_invite.txt', {
+                    'receiver': self.user.username,
+                    'creator': self.creator.username,
+                    'link': link
+                })
                 send_mail("Invitation to vote on {}".format(self.poll.title), email_content, None, [self.user.email])
                 self.last_email = now()
                 self.save()
-            except SMTPRecipientsRefused:
-                translation.activate(old_lang)
+            except Exception:
+                # Mail problems should not turn an invitation action into a
+                # 500 error. Log them for administrators instead.
+                logger.exception(
+                    "Could not send invitation for poll %s to user %s",
+                    self.poll_id,
+                    self.user_id,
+                    extra={'request': request},
+                )
                 messages.error(
                     request, _("The mail server had an error sending the notification to {}").format(self.user.username)
                 )
-            translation.activate(old_lang)
+            finally:
+                translation.activate(old_lang)
         else:
             messages.error(
                 request, _("You have sent an email for {} in the last 12 hours").format(self.user.username)
