@@ -9,17 +9,25 @@ from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth import login, update_session_auth_hash
+from django.contrib.auth import logout, SESSION_KEY
+from django.contrib.auth.models import Group
 from django.contrib.auth.forms import PasswordChangeForm, SetPasswordForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
+from django.contrib.sessions.models import Session
+from django.db import transaction
+from django.db.models import Q
 from django.views.decorators.debug import sensitive_post_parameters
+from django.utils import timezone
 
 from bitpoll.base.models import BitpollUser
 from bitpoll.registration.forms import (RegisterForm,
                                         NickChangeForm,
-                                        EmailChangeForm)
+                                        EmailChangeForm,
+                                        CheckPasswordForm)
+from bitpoll.poll.models import Poll
 
 TOKEN_MAX_AGE = 3600 * 24
 
@@ -176,6 +184,65 @@ def _finish_account_request(request, info):
     })
     return _send_mail_or_error_page(_('Account creation at %s' % settings.SITE_NAME),
                                     email_content, email, request)
+
+
+@login_required
+@sensitive_post_parameters('password')
+def delete_account(request):
+    if request.method == 'POST':
+        form = CheckPasswordForm(request.POST, user=request.user)
+        if form.is_valid():
+            user = request.user
+
+            with transaction.atomic():
+                # Polls are user data and must not survive account deletion.
+                polls = Poll.objects.filter(user=user)
+                polls.delete()
+
+                _remove_user_from_groups(user)
+                _delete_user_sessions(user)
+                user.delete()
+
+            # Log the user out
+            logout(request)
+            messages.success(request, _("Your account has been deleted."))
+            return redirect('index')
+    else:
+        form = CheckPasswordForm(user=request.user)
+
+    return TemplateResponse(request, 'registration/delete_account.html', {
+        'form': form,
+    })
+
+
+def _remove_user_from_groups(user):
+    """Remove a user from groups without leaving groups without an admin."""
+    groups = Group.objects.filter(
+        Q(user=user) | Q(properties__admins=user)
+    ).distinct()
+
+    for group in groups:
+        group.user_set.remove(user)
+        group.properties.admins.remove(user)
+
+        remaining_members = group.user_set.order_by('pk')
+        if not remaining_members.exists():
+            # There is no remaining group owner for polls without a direct
+            # user owner. Polls with another direct owner are retained below.
+            Poll.objects.filter(group=group, user__isnull=True).delete()
+            Poll.objects.filter(group=group).update(group=None)
+            group.delete()
+        elif not group.properties.admins.exists():
+            group.properties.admins.add(remaining_members.first())
+
+
+def _delete_user_sessions(user):
+    """Delete all database sessions belonging to the user, not just the current one."""
+    sessions = Session.objects.filter(expire_date__gt=timezone.now()).iterator()
+    for session in sessions:
+        session_user_id = session.get_decoded().get(SESSION_KEY)
+        if str(session_user_id) == str(user.pk):
+            session.delete()
 
 
 def _send_mail_or_error_page(subject, content, address, request):

@@ -113,6 +113,10 @@
                 <input type="submit" value="{% trans 'Save' %}" class="action primary" name="create"/>
             </form>
         <hr>
+        <h4>{% trans 'Data Export' %}</h4>
+        <p>{% trans 'Download all your data as a structured JSON file (GDPR/DSGVO Export).' %}</p>
+        <a href="{% url 'settings_export' %}" class="btn"><i class="fa-solid fa-download"></i> {% trans 'Export Data' %}</a>
+        <hr>
         {% value_from_settings CALENDAR_ENABLED as calendar_enabled %}
         {% if calendar_enabled %}
             <h2>CalDav Calendars</h2>

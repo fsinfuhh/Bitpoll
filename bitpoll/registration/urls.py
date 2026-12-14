@@ -12,6 +12,7 @@ urlpatterns = [
     re_path(r'^request_successful/([a-zA-Z0-9.\-_+]+@[a-zA-Z0-9.\-_]+)$', request_successful,
         name='registration_request_successful'),
     path('account', account_settings, name='registration_account'),
+    path('delete_account', delete_account, name='registration_delete_account'),
 ]
 
 # TODO: own settings value for changing password? If yes: remember to change template ifs when to show the link

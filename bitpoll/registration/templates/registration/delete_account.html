@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load widget_tweaks %}
+
+{% block wtitle %}{% trans "Delete Account" %}{% endblock %}
+
+{% block content %}
+    <section class="section">
+        <div class="container">
+            <div class="page-header">
+                <h1>{% trans "Delete Account" %}</h1>
+            </div>
+
+            <div class="alert alert-danger">
+                <p>{% trans "Warning: This action cannot be undone. All your data will be permanently deleted." %}</p>
+            </div>
+
+            <form method="post">
+                <div class="panel panel-default" id="panel-delete-account">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            {% trans "Confirm Account Deletion" %}
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        {% csrf_token %}
+                        <p>{% trans "Please enter your password to confirm account deletion:" %}</p>
+                        {{ form.non_field_errors }}
+                        <div class="form-group{% if form.password.errors %} has-error{% endif %}">
+                            <label class="control-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                            {% render_field form.password class+="form-control" %}
+                            {% for error in form.password.errors %}
+                                <div class="help-block">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="panel-footer">
+                        <a href="{% url 'registration_account' %}" class="btn btn-default btn-xs">
+                            {% trans "Cancel" %}
+                        </a>
+                        <button type="submit" class="btn btn-danger btn-xs">
+                            {% trans "Delete Account" %}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}
