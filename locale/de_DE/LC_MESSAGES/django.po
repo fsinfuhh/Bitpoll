@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-15 15:58+0100\n"
+"POT-Creation-Date: 2026-12-13 19:35+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Timon Engelke <timon.engelke@uni-hamburg.de>\n"
 "Language-Team: \n"
@@ -31,8 +31,8 @@ msgid ""
 "If you think this is an error please contact us at <a "
 "href=\"%(problemurl)s\"> Problems</a>"
 msgstr ""
-"Wenn du denkst, dass dies ein Fehler ist, kontaktiere uns bitte über unsere <a "
-"href=\"%(problemurl)s\"> Probleme</a> Seite."
+"Wenn du denkst, dass dies ein Fehler ist, kontaktiere uns bitte über unsere "
+"<a href=\"%(problemurl)s\"> Probleme</a> Seite."
 
 #: bitpoll/base/templates/500.html:7
 msgid "Internal server error"
@@ -57,64 +57,65 @@ msgstr ""
 msgid "We have recorded the error under the Identifier %(event_id)s."
 msgstr "Wir haben den Fehler unter der ID %(errorid)s gespeichert."
 
-#: bitpoll/base/templates/base.html:44 bitpoll/base/templates/base/index.html:8
+#: bitpoll/base/templates/base.html:48 bitpoll/base/templates/base/index.html:8
 msgid "Create poll"
 msgstr "Umfrage erstellen"
 
-#: bitpoll/base/templates/base.html:48 bitpoll/base/templates/base.html:80
+#: bitpoll/base/templates/base.html:52 bitpoll/base/templates/base.html:89
 #: bitpoll/base/templates/base/about.html:4
 msgid "About"
 msgstr "Über"
 
-#: bitpoll/base/templates/base.html:53
-#: bitpoll/base/templates/base/index.html:228
+#: bitpoll/base/templates/base.html:57
+#: bitpoll/base/templates/base/index.html:242
 #: bitpoll/registration/templates/registration/request_account.html:7
-#: bitpoll/registration/templates/registration/request_account.html:11
+#: bitpoll/registration/templates/registration/request_account.html:13
 msgid "Register"
 msgstr "Registrieren"
 
-#: bitpoll/base/templates/base.html:55
-#: bitpoll/base/templates/base/index.html:213
+#: bitpoll/base/templates/base.html:59
+#: bitpoll/base/templates/base/index.html:29
+#: bitpoll/base/templates/base/index.html:227
 #: bitpoll/registration/templates/registration/login.html:5
 #: bitpoll/registration/templates/registration/login.html:54
 msgid "Login"
 msgstr "Login"
 
-#: bitpoll/base/templates/base.html:64
+#: bitpoll/base/templates/base.html:68
 msgid "Groups"
 msgstr "Gruppen"
 
-#: bitpoll/base/templates/base.html:66
+#: bitpoll/base/templates/base.html:70
 #: bitpoll/base/templates/base/settings.html:9
 #: bitpoll/base/templates/base/settings.html:67
 #: bitpoll/poll/templates/poll/poll_header.html:90
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: bitpoll/base/templates/base.html:67
+#: bitpoll/base/templates/base.html:74
 msgid "Logout"
 msgstr "Abmelden"
 
-#: bitpoll/base/templates/base.html:81
+#: bitpoll/base/templates/base.html:90
 #: bitpoll/base/templates/base/imprint.html:8
 msgid "Imprint"
 msgstr "Impressum"
 
-#: bitpoll/base/templates/base.html:82
+#: bitpoll/base/templates/base.html:91
 #: bitpoll/base/templates/base/technical_info.html:4
 msgid "Technical Info"
 msgstr "Technische Informationen"
 
-#: bitpoll/base/templates/base.html:83
+#: bitpoll/base/templates/base.html:92
 #: bitpoll/base/templates/base/privacy.html:4
 msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
-#: bitpoll/base/templates/base.html:85
+#: bitpoll/base/templates/base.html:94
 msgid "Current timezone is"
 msgstr "Die aktuelle Zeitzone ist"
 
-#: bitpoll/base/templates/base.html:98
+#: bitpoll/base/templates/base.html:109
 #, python-format
 msgid ""
 "\n"
@@ -181,8 +182,8 @@ msgid ""
 "provides on <a href=\"https://mafiasi.de\">mafiasi.de</a>\n"
 "                    as a service for other students. It is now finally ready "
 "for production.\n"
-"                    The source code can be found on <a href=\"https://github."
-"com/fsinfuhh/BitPoll\">GitHub</a>. "
+"                    The source code can be found on <a href=\"https://"
+"github.com/fsinfuhh/BitPoll\">GitHub</a>. "
 msgstr ""
 "BitPoll wurde von Studierenden am Fachbereich Informatik der Universität "
 "Hamburg entwickelt.\n"
@@ -228,21 +229,31 @@ msgstr ""
 "Wir möchten uns bei den Studierenden des Fachbereichs Informatik für ihr "
 "ausführliches Testen von BitPoll bedanken"
 
+#: bitpoll/base/templates/base/about.html:44
+msgid "Contributing"
+msgstr "Mitmachen"
+
 #: bitpoll/base/templates/base/about.html:45
+#, fuzzy
+#| msgid ""
+#| "If you would like to contribute, you can create issues and / or Pull "
+#| "requests at\n"
+#| "                    <a href=\"https://github.com/fsinfuhh/"
+#| "BitPoll\">GitHub</a>."
 msgid ""
-"If you would like to contribute, you can create issues and / or Pull "
+"If you would like to contribute, you can create issues and / or pull "
 "requests at\n"
 "                    <a href=\"https://github.com/fsinfuhh/BitPoll\">GitHub</"
 "a>."
 msgstr ""
-"Wenn du mithelfen möchtest, kannst du dies bei <a href=\"https://github.com/"
-"fsinfuhh/BitPoll\">GitHub</a> tun."
+"Wenn du mithelfen möchtest, kannst du dies bei <a href=\"https://github.com/fsinfuhh/BitPoll\">GitHub</a> tun."
 
-#: bitpoll/base/templates/base/index.html:21
+#: bitpoll/base/templates/base/index.html:24
 msgid "Login required to create polls"
 msgstr "Zum Erstellen von Umfragen wird ein Account benötigt"
 
-#: bitpoll/base/templates/base/index.html:23
+#: bitpoll/base/templates/base/index.html:26
+#, python-format
 msgid ""
 "This instance is reserved for users of <a "
 "href=\"%(account_website)s\">%(account_name)s</a>.\n"
@@ -254,68 +265,69 @@ msgstr ""
 "                Wenn du keinen %(account_name)s-Account hast, nutze bitte "
 "die öffentliche Version auf <a href=\"https://bitpoll.de\">bitpoll.de</a>."
 
-#: bitpoll/base/templates/base/index.html:19
+#: bitpoll/base/templates/base/index.html:32
 msgid "Create a poll"
 msgstr "Erstelle eine Umfrage"
 
-#: bitpoll/base/templates/base/index.html:24
+#: bitpoll/base/templates/base/index.html:37
 #: bitpoll/poll/templates/poll/dt_choice_header.html:4
 #: bitpoll/poll/templates/poll/dt_choice_header.html:14
 msgid "Step 1"
 msgstr "Schritt 1"
 
-#: bitpoll/base/templates/base/index.html:25
+#: bitpoll/base/templates/base/index.html:38
 msgid "Select Type"
 msgstr "Wähle den Typ"
 
-#: bitpoll/base/templates/base/index.html:31
-#: bitpoll/base/templates/base/index.html:52
+#: bitpoll/base/templates/base/index.html:44
+#: bitpoll/base/templates/base/index.html:65
 msgid "Date and Time"
 msgstr "Datum und Zeit"
 
-#: bitpoll/base/templates/base/index.html:34
-#: bitpoll/base/templates/base/index.html:60
+#: bitpoll/base/templates/base/index.html:47
+#: bitpoll/base/templates/base/index.html:73
 #: bitpoll/groups/templates/groups/invitations.html:16
 #: bitpoll/groups/templates/groups/show.html:35
+#: bitpoll/poll/templates/poll/settings.html:142
 msgid "Date"
 msgstr "Datum"
 
-#: bitpoll/base/templates/base/index.html:37
-#: bitpoll/base/templates/base/index.html:68
+#: bitpoll/base/templates/base/index.html:50
+#: bitpoll/base/templates/base/index.html:81
 msgid "Normal Poll"
 msgstr "Normale Umfrage"
 
-#: bitpoll/base/templates/base/index.html:53
+#: bitpoll/base/templates/base/index.html:66
 msgid "Schedule date and time for an event"
 msgstr "Plane Datum und Uhrzeit für eine Veranstaltung"
 
-#: bitpoll/base/templates/base/index.html:61
+#: bitpoll/base/templates/base/index.html:74
 msgid "Schedule an all-day event"
 msgstr "Plane eine ganztägige Veranstaltung"
 
-#: bitpoll/base/templates/base/index.html:69
+#: bitpoll/base/templates/base/index.html:82
 msgid "Retrieve opinions on various choices"
 msgstr "Erhalte Meinungen zu verschiedenen Möglichkeiten"
 
-#: bitpoll/base/templates/base/index.html:76
+#: bitpoll/base/templates/base/index.html:89
 msgid "Numeric"
 msgstr "Numerisch"
 
-#: bitpoll/base/templates/base/index.html:77
+#: bitpoll/base/templates/base/index.html:90
 msgid "Rate each choice in a numeric range"
 msgstr "Bewerte jede Option in einem numerischen Intervall"
 
-#: bitpoll/base/templates/base/index.html:84
+#: bitpoll/base/templates/base/index.html:97
 #: bitpoll/poll/templates/poll/dt_choice_header.html:6
 #: bitpoll/poll/templates/poll/dt_choice_header.html:16
 msgid "Step 2"
 msgstr "Schritt 2"
 
-#: bitpoll/base/templates/base/index.html:85
+#: bitpoll/base/templates/base/index.html:98
 msgid "Enter Title"
 msgstr "Gib einen Titel ein"
 
-#: bitpoll/base/templates/base/index.html:89
+#: bitpoll/base/templates/base/index.html:102
 #: bitpoll/poll/templates/poll/choicevalue.html:41
 #: bitpoll/poll/templates/poll/choicevalue.html:87
 #: bitpoll/poll/templates/poll/copy.html:33
@@ -324,148 +336,153 @@ msgstr "Gib einen Titel ein"
 msgid "Title"
 msgstr "Titel"
 
-#: bitpoll/base/templates/base/index.html:103
+#: bitpoll/base/templates/base/index.html:116
 #: bitpoll/poll/templates/poll/dt_choice_header.html:8
 #: bitpoll/poll/templates/poll/dt_choice_header.html:18
 msgid "Step 3"
 msgstr "Schritt 3"
 
-#: bitpoll/base/templates/base/index.html:104
+#: bitpoll/base/templates/base/index.html:117
 msgid "Advanced Settings"
 msgstr "Erweiterte Einstellungen"
 
-#: bitpoll/base/templates/base/index.html:113
+#: bitpoll/base/templates/base/index.html:126
 #: bitpoll/poll/templates/poll/copy.html:53
 msgid "Randomize Urls"
 msgstr "Adresse zufällig auswählen"
 
-#: bitpoll/base/templates/base/index.html:115
+#: bitpoll/base/templates/base/index.html:128
 #: bitpoll/poll/templates/poll/copy.html:55
 msgid "Randomize Now"
 msgstr "Jetzt zufällig auswählen"
 
-#: bitpoll/base/templates/base/index.html:136
+#: bitpoll/base/templates/base/index.html:131
+#: bitpoll/poll/templates/poll/copy.html:48
+msgid "URL name"
+msgstr "URL Name"
+
+#: bitpoll/base/templates/base/index.html:149
 #: bitpoll/poll/templates/poll/copy.html:74
 #: bitpoll/poll/templates/poll/poll_header.html:31
 #: bitpoll/poll/templates/poll/settings.html:36
 msgid "Due date"
 msgstr "Ablaufdatum"
 
-#: bitpoll/base/templates/base/index.html:150
+#: bitpoll/base/templates/base/index.html:163
 #: bitpoll/poll/templates/poll/poll_delete.html:30
 #: bitpoll/poll/templates/poll/settings.html:78
 msgid "Description"
 msgstr "Beschreibung"
 
-#: bitpoll/base/templates/base/index.html:158
+#: bitpoll/base/templates/base/index.html:171
 #, fuzzy
 #| msgid "Allow anonymous votes"
 msgid "allow anonymous votes"
 msgstr "Erlaube anonymes Abstimmen"
 
-#: bitpoll/base/templates/base/index.html:162
+#: bitpoll/base/templates/base/index.html:175
 #, fuzzy
 #| msgid "Login required"
 msgid "login required"
 msgstr "Login erforderlich"
 
-#: bitpoll/base/templates/base/index.html:166
+#: bitpoll/base/templates/base/index.html:179
 #, fuzzy
 #| msgid "Invitation required to vote"
 msgid "invitation required to vote"
 msgstr "Einladung zur Abstimmung erforderlich"
 
-#: bitpoll/base/templates/base/index.html:170
+#: bitpoll/base/templates/base/index.html:183
 #, fuzzy
 #| msgid "Allow unauthenticated vote changes"
 msgid "allow unauthenticated vote changes"
 msgstr "Erlaube unangemeldete Änderungen an Stimmen"
 
-#: bitpoll/base/templates/base/index.html:174
+#: bitpoll/base/templates/base/index.html:187
 #, fuzzy
 #| msgid "One vote per user"
 msgid "one vote per user"
 msgstr "Eine Stimme pro Benutzer"
 
-#: bitpoll/base/templates/base/index.html:178
+#: bitpoll/base/templates/base/index.html:191
 #, fuzzy
 #| msgid "Forbid empty choices"
 msgid "forbid empty choices"
 msgstr "Verbiete leere Wahlmöglichkeiten"
 
-#: bitpoll/base/templates/base/index.html:185
+#: bitpoll/base/templates/base/index.html:198
 msgid "More options"
 msgstr "Mehr Optionen"
 
-#: bitpoll/base/templates/base/index.html:188
+#: bitpoll/base/templates/base/index.html:201
 msgid "Less options"
 msgstr "Weniger Optionen"
 
-#: bitpoll/base/templates/base/index.html:191
+#: bitpoll/base/templates/base/index.html:204
 #: bitpoll/groups/templates/groups/create.html:17
 #: bitpoll/poll/templates/poll/copy.html:90
 msgid "Create"
 msgstr "Erstellen"
 
-#: bitpoll/base/templates/base/index.html:202
+#: bitpoll/base/templates/base/index.html:216
 #: bitpoll/registration/templates/registration/password_reset_complete.html:11
 msgid "Log in"
 msgstr "Login"
 
-#: bitpoll/base/templates/base/index.html:204
+#: bitpoll/base/templates/base/index.html:218
 #: bitpoll/registration/templates/registration/create_account.html:15
 #: bitpoll/registration/templates/registration/login.html:35
-#: bitpoll/registration/templates/registration/request_account.html:15
+#: bitpoll/registration/templates/registration/request_account.html:17
 msgid "Username"
 msgstr "Benutzername"
 
-#: bitpoll/base/templates/base/index.html:208 bitpoll/registration/forms.py:36
+#: bitpoll/base/templates/base/index.html:222 bitpoll/registration/forms.py:36
 #: bitpoll/registration/templates/registration/account.html:100
 #: bitpoll/registration/templates/registration/create_account.html:19
 #: bitpoll/registration/templates/registration/login.html:44
 msgid "Password"
 msgstr "Passwort"
 
-#: bitpoll/base/templates/base/index.html:225
+#: bitpoll/base/templates/base/index.html:239
 msgid "Register for more"
 msgstr "Melde dich an für mehr"
 
-#: bitpoll/base/templates/base/index.html:226
+#: bitpoll/base/templates/base/index.html:240
 msgid "Registered users have access to the full width of features available."
 msgstr ""
 "Registrierte Benutzer haben Zugang zur vollen Bandbreite von verfügbaren "
 "Funktionen."
 
-#: bitpoll/base/templates/base/index.html:233
+#: bitpoll/base/templates/base/index.html:247
 msgid "Statistics"
 msgstr "Statistiken"
 
-#: bitpoll/base/templates/base/index.html:236
+#: bitpoll/base/templates/base/index.html:250
 msgid "Polls created"
 msgstr "Erstellte Umfragen"
 
-#: bitpoll/base/templates/base/index.html:240
+#: bitpoll/base/templates/base/index.html:254
 #: bitpoll/poll/templates/poll/choicevalue.html:44
 msgid "Votes cast"
 msgstr "Abgegebene Stimmen"
 
-#: bitpoll/base/templates/base/index.html:244
+#: bitpoll/base/templates/base/index.html:258
 msgid "Users"
 msgstr "Benutzer"
 
-#: bitpoll/base/templates/base/index.html:252
+#: bitpoll/base/templates/base/index.html:266
 msgid "Public polls"
 msgstr "Öffentliche Umfragen"
 
-#: bitpoll/base/templates/base/index.html:255
+#: bitpoll/base/templates/base/index.html:269
 msgid "There are currently no public polls."
 msgstr "Zurzeit gibt es keine öffentlichen Umfragen."
 
-#: bitpoll/base/templates/base/index.html:271
+#: bitpoll/base/templates/base/index.html:285
 msgid "My Polls"
 msgstr "Meine Umfragen"
 
-#: bitpoll/base/templates/base/index.html:272
+#: bitpoll/base/templates/base/index.html:286
 msgid ""
 "You can find a list of all the polls in which you have participated on your "
 "profile page."
@@ -473,7 +490,7 @@ msgstr ""
 "Du findest eine Liste mit allen Umfragen, an denen du teilgenommen hast, auf "
 "deiner Profilseite."
 
-#: bitpoll/base/templates/base/index.html:274
+#: bitpoll/base/templates/base/index.html:288
 msgid "Show my polls"
 msgstr "Meine Umfragen anzeigen"
 
@@ -493,8 +510,8 @@ msgid ""
 "strong> and describe your problem.</p>"
 msgstr ""
 "<p>Du hattest ein technisches Problem beim Benutzen dieser Seite? Dann "
-"schreibe uns eine E-Mail an <strong><a href=\"mailto:%(team_email)s\">"
-"%(team_email)s</a></strong> und beschreibe dein Problem.</p>"
+"schreibe uns eine E-Mail an <strong><a href=\"mailto:"
+"%(team_email)s\">%(team_email)s</a></strong> und beschreibe dein Problem.</p>"
 
 #: bitpoll/base/templates/base/settings.html:15
 msgid "Poll overview"
@@ -607,6 +624,23 @@ msgstr "In keiner bestimmten Reihenfolge aufgelistet."
 msgid "%(value)s is not a valid timezone"
 msgstr "%(value)s ist keine gültige Zeitzone"
 
+#: bitpoll/base/views.py:58
+#| msgid "Yes"
+msgid "yes"
+msgstr "Ja"
+
+#: bitpoll/base/views.py:59
+msgid "no"
+msgstr "Nein"
+
+#: bitpoll/base/views.py:60
+msgid "maybe"
+msgstr "vielleicht"
+
+#: bitpoll/base/views.py:61
+msgid "rather not"
+msgstr "eher nicht"
+
 #: bitpoll/caldav/forms.py:115
 #, fuzzy
 #| msgid "Calendar"
@@ -670,6 +704,11 @@ msgstr "Passwort"
 #| msgid "Calendar"
 msgid "Current Calendars:"
 msgstr "Kalender"
+
+#: bitpoll/caldav/utils.py:62
+#, python-format
+msgid "Could not access your calendar \"%s\" due to an authorization error"
+msgstr Fehler bei der Auhthorisierung. Auf deinen Kalender \"%s\" konnte nicht zugegriffen werden."
 
 #: bitpoll/caldav/views.py:43
 msgid "Error getting Calendar: {}"
@@ -786,8 +825,8 @@ msgid ""
 "      "
 msgstr ""
 "\n"
-"Akzeptiere eine Einladung oder erstelle eine neue Gruppe und lade andere ein, "
-"um Features von %(project_name)s wie private Umfragen zu nutzen. "
+"Akzeptiere eine Einladung oder erstelle eine neue Gruppe und lade andere "
+"ein, um Features von %(project_name)s wie private Umfragen zu nutzen. "
 
 #: bitpoll/groups/templates/groups/invitations.html:18
 msgid "Invited By"
@@ -864,8 +903,8 @@ msgid ""
 msgstr ""
 "Hallo %(full_name)s,\n"
 "\n"
-"%(user)s hat dich zur Gruppe \"%(group_name)s\" eingeladen. Um "
-"die Einladung zu akzeptieren, beuche\n"
+"%(user)s hat dich zur Gruppe \"%(group_name)s\" eingeladen. Um die Einladung "
+"zu akzeptieren, beuche\n"
 "\n"
 "  %(base_url)s%(url)s\n"
 "\n"
@@ -905,6 +944,7 @@ msgstr "Mitglieder"
 #: bitpoll/groups/templates/groups/show.html:81
 #: bitpoll/poll/templates/poll/comment_form.html:21
 #: bitpoll/poll/templates/poll/comment_form.html:26
+#: bitpoll/poll/templates/poll/settings.html:143
 msgid "Name"
 msgstr "Name"
 
@@ -957,12 +997,12 @@ msgstr "Gruppenadministrationsrechte wurden dem User entzogen."
 msgid "Invitation was sent."
 msgstr "Einladung wurde versendet."
 
-#: bitpoll/invitations/models.py:46 bitpoll/poll/models.py:380
+#: bitpoll/invitations/models.py:46 bitpoll/poll/models.py:367
 msgid "The mail server had an error sending the notification to {}"
 msgstr "Der Mailserver konnte die Benachrichtigung nicht an {} senden"
 
 #: bitpoll/invitations/models.py:51
-msgid "You have send an Email for {} in the last 12 Hours"
+msgid "You have sent an email for {} in the last 12 hours"
 msgstr ""
 "Du hast während der letzten 12 Stunden bereits eine Email an {} verschickt"
 
@@ -1039,7 +1079,8 @@ msgid ""
 msgstr ""
 "Hallo %(receiver)s.\n"
 "\n"
-"Du bist eingeladen, an einer von %(creator)s erstellten Umfrage teilzunehmen\n"
+"Du bist eingeladen, an einer von %(creator)s erstellten Umfrage "
+"teilzunehmen\n"
 "Du kannst hier abstimmen: %(base_url)s%(link)s\n"
 "\n"
 "Viele Grüße\n"
@@ -1051,54 +1092,50 @@ msgstr ""
 "Einstellungen aktiviert hast.\n"
 "Du kannst diese Einstellung hier ändern: %(base_url)s%(settings_url)s.\n"
 
-#: bitpoll/invitations/views.py:54
+#: bitpoll/invitations/views.py:55
 msgid "You are not allowed to edit this Poll"
 msgstr "Du darfst diese Umfrage nicht verändern"
 
-#: bitpoll/invitations/views.py:66
+#: bitpoll/invitations/views.py:67
 msgid "The user {} was already invited"
 msgstr "Der Nutzer {} ist bereits eingeladen"
 
-#: bitpoll/invitations/views.py:83
+#: bitpoll/invitations/views.py:89
 msgid "The following User/Groups could not be found:  {}"
 msgstr "Der folgende Nutzer oder Gruppe konnte nicht gefunden werden: {}"
 
-#: bitpoll/poll/models.py:85
+#: bitpoll/poll/models.py:83
 msgid "It is only one vote allowed. You have already voted."
 msgstr ""
 "Es ist nur eine Stimme pro Benutzer erlaubt. Du hast bereits abgestimmt."
 
-#: bitpoll/poll/models.py:89
+#: bitpoll/poll/models.py:87
 msgid "Login required to vote."
 msgstr "Anmeldung zum Abstimmen erforderlich."
 
-#: bitpoll/poll/models.py:93
+#: bitpoll/poll/models.py:91
 msgid "You are not allowed to vote in this poll. You have to be invited"
 msgstr ""
 "Du kannst bei dieser Umfrage nicht abstimmen. Zum Abstimmen ist eine "
 "Einladung erforderlich."
 
-#: bitpoll/poll/models.py:118
+#: bitpoll/poll/models.py:116
 msgid "You are not allowed to edit this Poll."
 msgstr "Du kannst diese Umfrage nicht ändern."
 
-#: bitpoll/poll/models.py:252
+#: bitpoll/poll/models.py:249
 msgid "Give an HTML color without the #"
 msgstr "Bitte gib eine HTML-Farbe ohne das # an"
 
-#: bitpoll/poll/models.py:327
+#: bitpoll/poll/models.py:315 bitpoll/poll/models.py:349
 msgid "Anonymous"
 msgstr "Anonym"
 
-#: bitpoll/poll/models.py:362
-msgid "Annonymus"
-msgstr "Anonym"
-
-#: bitpoll/poll/models.py:369
+#: bitpoll/poll/models.py:356
 msgid "by an user"
 msgstr "von einem User"
 
-#: bitpoll/poll/models.py:375
+#: bitpoll/poll/models.py:362
 msgid "New votes for {}"
 msgstr "Neue Stimmen für {}"
 
@@ -1180,16 +1217,16 @@ msgstr "Nächste"
 msgid ""
 "Here you can edit which options the voters have for each choice you give "
 "them. By default,\n"
-"                <b>yes</b>, <b>no</b>, <b>maybe</b> and <b>rather not</b> are always enabled, "
-"but you can disable or change any of these.\n"
+"            <b>yes</b>, <b>no</b>, <b>maybe</b> and <b>rather not</b> are "
+"always enabled, but you can disable or change any of these.\n"
 "                You should have at least one value in this list for the "
 "voting to make sense."
 msgstr ""
 "Hier kannst du die Antworten bearbeiten, die den Teilnehmern für jede "
 "Wahlmöglichkeit zur Verfügung stehen. Standardmäßig sind die Antworten "
-"<b>ja</b>, <b>nein</b>, <b>vielleicht</b> und <b>lieber nicht</b> aktiviert, aber du kannst jede "
-"davon bearbeiten oder deaktivieren. Es sollte mindestens eine Antwort in der "
-"Liste geben, damit die Abstimmung sinnvoll ist."
+"<b>ja</b>, <b>nein</b>, <b>vielleicht</b> und <b>lieber nicht</b> aktiviert, "
+"aber du kannst jede davon bearbeiten oder deaktivieren. Es sollte mindestens "
+"eine Antwort in der Liste geben, damit die Abstimmung sinnvoll ist."
 
 #: bitpoll/poll/templates/poll/choicevalue.html:26
 msgid ""
@@ -1251,12 +1288,16 @@ msgstr "Bearbeiten"
 msgid "Add"
 msgstr "Hinzufügen"
 
+#: bitpoll/poll/templates/poll/choicevalue.html:152
+msgid "Available icons"
+msgstr "Mögliche icons"
+
 #: bitpoll/poll/templates/poll/choicevalue.html:153
 msgid "Click icon to insert it into the form."
 msgstr "Klick auf ein Symbol, um es hinzuzufügen."
 
 #: bitpoll/poll/templates/poll/comment_delete.html:8
-#: bitpoll/poll/templates/poll/poll.html:230
+#: bitpoll/poll/templates/poll/poll.html:291
 msgid "Delete comment"
 msgstr "Kommentar löschen"
 
@@ -1300,10 +1341,6 @@ msgstr "Kommentar speichern"
 #: bitpoll/poll/templates/poll/copy.html:9
 msgid "Copy Poll"
 msgstr "Umfrage kopieren"
-
-#: bitpoll/poll/templates/poll/copy.html:48
-msgid "URL name"
-msgstr "URL Name"
 
 #: bitpoll/poll/templates/poll/copy.html:94
 msgid "Settings to copy"
@@ -1453,7 +1490,7 @@ msgstr ""
 "Das Datumsformat ist JJJJ-MM-DD und das Format für die Zeit ist SS:MM. "
 "Mehrere Einträge werden mit einem Komma (,) getrennt"
 
-#: bitpoll/poll/templates/poll/poll.html:20
+#: bitpoll/poll/templates/poll/poll.html:21
 msgid ""
 "\n"
 "                This Poll does not contain any Choices, you can create some "
@@ -1464,29 +1501,29 @@ msgstr ""
 "\t\tDiese Umfrage enthält keine Wahlmöglichkeiten. Du kannst im "
 "Wahlmöglichkeiten-Tab welche hinzufügen."
 
-#: bitpoll/poll/templates/poll/poll.html:46
-#: bitpoll/poll/templates/poll/poll.html:85
+#: bitpoll/poll/templates/poll/poll.html:47
+#: bitpoll/poll/templates/poll/poll.html:86
 msgid "Hidden User"
 msgstr "Versteckter User"
 
-#: bitpoll/poll/templates/poll/poll.html:60
+#: bitpoll/poll/templates/poll/poll.html:61
 msgid "Assigned after voting by"
 msgstr "Nach dem Abstimmen zugewiesen von"
 
-#: bitpoll/poll/templates/poll/poll.html:94
+#: bitpoll/poll/templates/poll/poll.html:95
 msgid "Edit vote"
 msgstr "Stimme bearbeiten"
 
-#: bitpoll/poll/templates/poll/poll.html:99
+#: bitpoll/poll/templates/poll/poll.html:100
 #: bitpoll/poll/templates/poll/vote_delete.html:4
 msgid "Delete vote"
 msgstr "Stimme löschen"
 
-#: bitpoll/poll/templates/poll/poll.html:104
+#: bitpoll/poll/templates/poll/poll.html:105
 msgid "Assign user"
 msgstr "Weise einen User zu"
 
-#: bitpoll/poll/templates/poll/poll.html:142
+#: bitpoll/poll/templates/poll/poll.html:143
 #: bitpoll/poll/templates/poll/poll_header.html:105
 msgid "Vote"
 msgstr "Abstimmen"
@@ -1500,7 +1537,7 @@ msgstr "Prozentsatz"
 msgid "Score"
 msgstr "Punktzahl"
 
-#: bitpoll/poll/templates/poll/poll.html:193
+#: bitpoll/poll/templates/poll/poll.html:194
 msgid "Details"
 msgstr "Details"
 
@@ -1510,7 +1547,7 @@ msgstr "Details"
 msgid "Filter"
 msgstr "Filter"
 
-#: bitpoll/poll/templates/poll/poll.html:216
+#: bitpoll/poll/templates/poll/poll.html:229
 msgid "Export as CSV"
 msgstr "Als CSV exportieren"
 
@@ -1530,23 +1567,23 @@ msgstr "Reset"
 msgid "Done"
 msgstr "Fertig"
 
-#: bitpoll/poll/templates/poll/poll.html:219
+#: bitpoll/poll/templates/poll/poll.html:280
 msgid "Comments"
 msgstr "Kommentare"
 
-#: bitpoll/poll/templates/poll/poll.html:225
+#: bitpoll/poll/templates/poll/poll.html:286
 msgid "commented on"
 msgstr "kommentierte am"
 
-#: bitpoll/poll/templates/poll/poll.html:235
+#: bitpoll/poll/templates/poll/poll.html:296
 msgid "Edit comment"
 msgstr "Kommentar bearbeiten"
 
-#: bitpoll/poll/templates/poll/poll.html:250
+#: bitpoll/poll/templates/poll/poll.html:311
 msgid "Post a comment"
 msgstr "Kommentar abschicken"
 
-#: bitpoll/poll/templates/poll/poll.html:253 bitpoll/poll/views.py:197
+#: bitpoll/poll/templates/poll/poll.html:314 bitpoll/poll/views.py:197
 msgid "Comments are disabled for this Poll"
 msgstr "Kommentare sind für diese Umfrage deaktiviert"
 
@@ -1694,6 +1731,10 @@ msgstr "Teilnehmerliste verbergen"
 msgid "Show score instead of percentage"
 msgstr "Zeige Punktzahl statt Prozentsatz"
 
+#: bitpoll/poll/templates/poll/settings.html:140
+msgid "Sort results by:"
+msgstr "Ergebnisse sortieren nach:"
+
 #: bitpoll/poll/templates/poll/settings.html:146
 msgid ""
 "\n"
@@ -1798,6 +1839,10 @@ msgstr "Some-Group/Another-Choice"
 #: bitpoll/poll/templates/poll/universal_choice_creation.html:117
 msgid "Some-Group/Third-Choice"
 msgstr "Some-Group/Third-Choice"
+
+#: bitpoll/poll/templates/poll/universal_choice_creation.html:119
+msgid "If you want to have a '/' in the choice escape it with '\\': '\\/'."
+msgstr "Wenn du ein '/' benutzten willst, schreibe '\\': '\\/'."
 
 #: bitpoll/poll/templates/poll/vote_assign.html:6
 #: bitpoll/poll/templates/poll/vote_assign.html:18
@@ -1915,8 +1960,7 @@ msgid "Author of Vote:"
 msgstr "Autor der Stimme:"
 
 #: bitpoll/poll/templates/poll/vote_delete_error.html:8
-#: bitpoll/poll/views.py:312 bitpoll/poll/views.py:756
-#: bitpoll/poll/views.py:1007
+#: bitpoll/poll/views.py:746
 msgid "Deletion not allowed. You are not authenticated."
 msgstr "Löschen nicht erlaubt. Du bist nicht angemeldet."
 
@@ -1992,43 +2036,43 @@ msgstr "Gib einen Namen an"
 msgid "Wrong result"
 msgstr "Falsche Antwort"
 
-#: bitpoll/poll/views.py:310 bitpoll/poll/views.py:1005
-msgid "Deletion not allowed. You are not {}."
-msgstr "Löschen nicht erlaubt. Du bist nicht {}."
-
-#: bitpoll/poll/views.py:330
+#: bitpoll/poll/views.py:325
 msgid "You are not allowed to watch this poll."
 msgstr "Du bist nicht berechtigt, diese Umfrage zu beobachten."
 
-#: bitpoll/poll/views.py:397 bitpoll/poll/views.py:401
-#: bitpoll/poll/views.py:556 bitpoll/poll/views.py:560
+#: bitpoll/poll/views.py:387
+msgid "There was an error interpreting the provided dates and times"
+msgstr "Es ist ein Fehler beim Interpretieren der Zeiten und Daten aufgetreten"
+
+#: bitpoll/poll/views.py:391 bitpoll/poll/views.py:546
+#: bitpoll/poll/views.py:550
 msgid "There was en error interpreting the provided dates and times"
 msgstr "Es ist ein Fehler beim Interpretieren der Zeiten und Daten aufgetreten"
 
-#: bitpoll/poll/views.py:613 bitpoll/poll/views.py:641
+#: bitpoll/poll/views.py:603 bitpoll/poll/views.py:631
 msgid "The title \"{}\" is to long. The maximum is 80 characters"
 msgstr "Der Titel \"{}\" ist zu lang. Das Maximum sind 80 Zeichen."
 
-#: bitpoll/poll/views.py:784
+#: bitpoll/poll/views.py:774
 msgid "This Poll is past the due date, voting is no longer possible"
 msgstr "Diese Umfrage ist abgelaufen. Abstimmen ist nicht länger möglich."
 
-#: bitpoll/poll/views.py:827
+#: bitpoll/poll/views.py:817
 msgid "The Name is longer than the allowed name length of 80 characters"
 msgstr "Der Name ist länger als die maximal erlaubten 80 Zeichen."
 
-#: bitpoll/poll/views.py:834
+#: bitpoll/poll/views.py:824
 msgid "Anonymous votes are not allowed for this poll."
 msgstr "Bei dieser Umfrage sind anonyme Stimmen nicht erlaubt."
 
-#: bitpoll/poll/views.py:869
+#: bitpoll/poll/views.py:859
 msgid ""
 "Due to the the configuration of this poll, you have to fill all choices."
 msgstr ""
 "Aufgrund der Einstellungen der Umfrage müssen alle Möglichkeiten ausgefüllt "
 "sein."
 
-#: bitpoll/poll/views.py:875
+#: bitpoll/poll/views.py:865
 msgid ""
 "Value for choice does not exist. This is probably due to changes in the "
 "poll. Please correct your vote."
@@ -2037,29 +2081,29 @@ msgstr ""
 "wahrscheinlich an Änderungen bei der Umfrage. Bitte korrigiere deine "
 "Stimmabgabe."
 
-#: bitpoll/poll/views.py:888
+#: bitpoll/poll/views.py:878
 msgid "Vote has been recorded"
 msgstr "Stimme wurde abgegeben"
 
-#: bitpoll/poll/views.py:897
+#: bitpoll/poll/views.py:887
 msgid "You need to either provide a name or post an anonymous vote."
 msgstr "Du musst entweder einen Namen angeben oder anonym abstimmen."
 
-#: bitpoll/poll/views.py:961
+#: bitpoll/poll/views.py:950
 msgid "This user has already voted and only one vote per user is permitted"
 msgstr ""
 "Dieser Nutzer hat bereits abgestimmt, und es ist nur eine Stimme pro Nutzer "
 "erlaubt"
 
-#: bitpoll/poll/views.py:963
-msgid "The user {} does not exists"
+#: bitpoll/poll/views.py:958
+msgid "The user {} does not exist"
 msgstr "Der Nutzer {} existiert nicht"
 
-#: bitpoll/poll/views.py:1144
+#: bitpoll/poll/views.py:1128
 msgid "User {} not Found"
 msgstr "Benutzer {} nicht gefunden"
 
-#: bitpoll/poll/views.py:1157
+#: bitpoll/poll/views.py:1140
 msgid "Settings have been changed"
 msgstr "Einstellungen wurden geändert"
 
@@ -2067,7 +2111,7 @@ msgstr "Einstellungen wurden geändert"
 msgid "Wrong password."
 msgstr "Falsches Passwort."
 
-#: bitpoll/registration/forms.py:80
+#: bitpoll/registration/forms.py:79
 msgid "This address is already associated with an account."
 msgstr "Diese Adresse gehört schon zu einem Account."
 
@@ -2077,7 +2121,7 @@ msgid "Account"
 msgstr "Account"
 
 #: bitpoll/registration/templates/registration/account.html:71
-#: bitpoll/registration/templates/registration/request_account.html:36
+#: bitpoll/registration/templates/registration/request_account.html:38
 msgid "Email"
 msgstr "E-Mail"
 
@@ -2243,8 +2287,8 @@ msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used.  Please request a new password reset."
 msgstr ""
-"Der Link zum Zurücksetzen des Passworts ist ungültig. Wahrscheinlich wurde er "
-"bereits verwendet. Bitte fordere einen neuen Link an."
+"Der Link zum Zurücksetzen des Passworts ist ungültig. Wahrscheinlich wurde "
+"er bereits verwendet. Bitte fordere einen neuen Link an."
 
 #: bitpoll/registration/templates/registration/password_reset_done.html:4
 msgid "Password reset successful"
@@ -2295,19 +2339,19 @@ msgstr "E-Mail-Adresse:"
 msgid "Reset my password"
 msgstr "Mein Passwort zurücksetzen"
 
-#: bitpoll/registration/templates/registration/request_account.html:22
+#: bitpoll/registration/templates/registration/request_account.html:24
 msgid "First name"
 msgstr "Vorname"
 
-#: bitpoll/registration/templates/registration/request_account.html:29
+#: bitpoll/registration/templates/registration/request_account.html:31
 msgid "Last name"
 msgstr "Nachname"
 
-#: bitpoll/registration/templates/registration/request_account.html:44
+#: bitpoll/registration/templates/registration/request_account.html:46
 msgid "Allow invitations per mail"
 msgstr "Lasse Einladungen per E-Mail zu"
 
-#: bitpoll/registration/templates/registration/request_account.html:48
+#: bitpoll/registration/templates/registration/request_account.html:50
 msgid "Submit"
 msgstr "Bestätigen"
 
@@ -2371,6 +2415,12 @@ msgstr "Accounterstellung auf %s"
 #: bitpoll/registration/views.py:191
 msgid "Registration: Sending mail failed: {}"
 msgstr "Registration: Das Senden der E-Mail ist fehlgeschlagen: {}"
+
+#~ msgid "Annonymus"
+#~ msgstr "Anonym"
+
+#~ msgid "Deletion not allowed. You are not {}."
+#~ msgstr "Löschen nicht erlaubt. Du bist nicht {}."
 
 #~ msgid "Percent"
 #~ msgstr "Prozent"
@@ -2453,9 +2503,6 @@ msgstr "Registration: Das Senden der E-Mail ist fehlgeschlagen: {}"
 
 #~ msgid "Book"
 #~ msgstr "Buch"
-
-#~ msgid "Yes"
-#~ msgstr "Ja"
 
 #~ msgid "Check"
 #~ msgstr "PrÃ¼fen"
