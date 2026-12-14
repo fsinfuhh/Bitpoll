@@ -443,5 +443,95 @@ INSTALLED_APPS += INSTALLED_APPS_LOCAL
 MIDDLEWARE += MIDDLEWARE_LOCAL
 PIPELINE.update(PIPELINE_LOCAL)
 
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+# Django's default configuration only sends 500 errors to ADMINS by email and
+# otherwise drops them. In a container without a working mail setup this makes
+# server errors completely invisible. Always write them to stderr (visible via
+# `podman logs`) and, when possible, to a rotating file for later inspection.
+#
+# Deployments may override this by defining LOGGING in settings_local.py or by
+# setting BITPOLL_LOG_DIR / BITPOLL_LOG_LEVEL.
+if 'LOGGING' not in globals():
+    _log_dir = os.environ.get('BITPOLL_LOG_DIR')
+    if not _log_dir:
+        for _candidate in ('/opt/log', os.path.join(BASE_DIR, 'log')):
+            if os.path.isdir(_candidate) and os.access(_candidate, os.W_OK):
+                _log_dir = _candidate
+                break
+
+    _log_handlers = ['console']
+    _handler_config = {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'stream': 'ext://sys.stderr',
+            'filters': ['error_id'],
+            'formatter': 'verbose',
+        },
+    }
+    if _log_dir:
+        _handler_config['file'] = {
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': os.path.join(_log_dir, 'bitpoll.log'),
+            'maxBytes': 10 * 1024 * 1024,
+            'backupCount': 5,
+            'encoding': 'utf-8',
+            'delay': True,
+            'filters': ['error_id'],
+            'formatter': 'verbose',
+        }
+        _log_handlers.append('file')
+
+    if globals().get('ADMINS'):
+        _handler_config['mail_admins'] = {
+            'class': 'django.utils.log.AdminEmailHandler',
+            'level': 'ERROR',
+            'filters': ['error_id'],
+            'formatter': 'verbose',
+        }
+        _log_handlers.append('mail_admins')
+
+    LOGGING = {
+        'version': 1,
+        'disable_existing_loggers': False,
+        'formatters': {
+            'verbose': {
+                'format': (
+                    '%(asctime)s %(levelname)-8s [pid:%(process)d] '
+                    '%(name)s [error_id:%(error_id)s] %(message)s'
+                ),
+            },
+        },
+        'filters': {
+            'error_id': {
+                '()': 'bitpoll.base.logging.RequestErrorIdFilter',
+            },
+        },
+        'handlers': _handler_config,
+        'loggers': {
+            'django.request': {
+                'handlers': _log_handlers,
+                'level': 'ERROR',
+                'propagate': False,
+            },
+            'django.security': {
+                'handlers': _log_handlers,
+                'level': 'WARNING',
+                'propagate': False,
+            },
+            'bitpoll': {
+                'handlers': _log_handlers,
+                'level': os.environ.get('BITPOLL_LOG_LEVEL', 'INFO'),
+                'propagate': False,
+            },
+        },
+        'root': {
+            'handlers': _log_handlers,
+            'level': 'WARNING',
+        },
+    }
+
 if OPENID_ENABLED:
     LOGIN_URL = '/auth/openid/login/'
