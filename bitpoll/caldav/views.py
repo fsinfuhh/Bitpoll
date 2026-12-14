@@ -1,17 +1,20 @@
+import logging
 from datetime import timedelta
-from urllib.parse import quote_plus
 
-from caldav import DAVClient, Calendar
+from caldav import Calendar
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_POST
-from urllib3.util import parse_url, Url
 
 from bitpoll.caldav.models import DavCalendar
+from bitpoll.caldav.safe_http import make_dav_client
+
 from .forms import DavCalendarForm
+
+logger = logging.getLogger(__name__)
 
 
 @require_POST
@@ -33,34 +36,42 @@ def change_calendar(request, calendar_id: int = None):
                 break
         if not exists:
             try:
-                calendar = Calendar(client=DAVClient(caldav_obj.url),
-                                    url=caldav_obj.url)
+                calendar = Calendar(client=make_dav_client(caldav_obj.url), url=caldav_obj.url)
                 calendar.date_search(now(), now() + timedelta(hours=1))
                 caldav_obj.user = request.user
                 caldav_obj.save()
                 return redirect('settings')
-            except Exception as e:
-                form.add_error(None, gettext_lazy("Error getting Calendar: {}".format(str(e))))
+            except Exception:
+                logger.exception("Calendar check failed for user %s", request.user.pk)
+                form.add_error(None, gettext_lazy("Could not fetch the calendar. Please check URL and credentials."))
         else:
             form.add_error(None, gettext_lazy("This calendar is already configured"))
     elif 'delete' in request.POST:
         obj = get_object_or_404(DavCalendar, id=request.POST['delete'], user=request.user)
         obj.delete()
         return redirect('settings')
-    return TemplateResponse(request, "caldav/caldav.html", {
-        'calendar_form': form,
-        'calendars': DavCalendar.objects.filter(user=request.user),
-        'calendar_id': calendar_id,
-        'edit': calendar_id is not None,
-    })
+    return TemplateResponse(
+        request,
+        "caldav/caldav.html",
+        {
+            'calendar_form': form,
+            'calendars': DavCalendar.objects.filter(user=request.user),
+            'calendar_id': calendar_id,
+            'edit': calendar_id is not None,
+        },
+    )
 
 
 @login_required
 def edit_calendar(request, calendar_id: int):
     calendar = get_object_or_404(DavCalendar, id=calendar_id, user=request.user)
     form = DavCalendarForm(instance=calendar, user=request.user)
-    return TemplateResponse(request, "caldav/caldav.html", {
-        'calendar_form': form,
-        'edit': True,
-        'calendar_id': calendar_id,
-    })
+    return TemplateResponse(
+        request,
+        "caldav/caldav.html",
+        {
+            'calendar_form': form,
+            'edit': True,
+            'calendar_id': calendar_id,
+        },
+    )

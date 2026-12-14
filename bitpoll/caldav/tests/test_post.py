@@ -1,9 +1,8 @@
 import pytest
-from model_bakery import baker
 from django.urls import reverse
+from model_bakery import baker
 
 from bitpoll.caldav.models import DavCalendar
-
 
 pytestmark = pytest.mark.django_db
 
@@ -35,6 +34,7 @@ def test_delete_calendar_post_deletes_calendar(client, calendar_data):
     assert not DavCalendar.objects.filter(pk=calendar.pk).exists()
 
 
+@pytest.mark.usefixtures("fake_dns")
 def test_create_calendar_post_saves_calendar(client, calendar_data, monkeypatch):
     user, _ = calendar_data
     client.force_login(user)
@@ -47,7 +47,7 @@ def test_create_calendar_post_saves_calendar(client, calendar_data, monkeypatch)
             return []
 
     monkeypatch.setattr("bitpoll.caldav.views.Calendar", FakeCalendar)
-    monkeypatch.setattr("bitpoll.caldav.views.DAVClient", lambda url: object())
+    monkeypatch.setattr("bitpoll.caldav.views.make_dav_client", lambda url: object())
 
     response = client.post(
         reverse("change_calendar"),
@@ -61,5 +61,3 @@ def test_create_calendar_post_saves_calendar(client, calendar_data, monkeypatch)
 
     assert response.status_code == 302
     assert DavCalendar.objects.filter(user=user, name="New calendar").exists()
-
-

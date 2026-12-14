@@ -1,14 +1,25 @@
-from urllib.parse import quote_plus, urlparse, urlsplit, urlunsplit
+from urllib.parse import quote_plus, urlsplit, urlunsplit
 
 from django.conf import settings
 from django.core.validators import URLValidator
-from django.forms import ModelForm, CharField, PasswordInput, forms, MultiValueField, URLField, MultiWidget, URLInput, \
-    TextInput
+from django.forms import (
+    CharField,
+    ModelForm,
+    MultiValueField,
+    MultiWidget,
+    PasswordInput,
+    TextInput,
+    URLField,
+    URLInput,
+    forms,
+)
 from django.utils.translation import gettext as _
-
 from django_token_bucket.models import TokenBucket
-from .models import DavCalendar
+
 from bitpoll.base.models import BitpollUser
+from bitpoll.caldav.safe_http import validate_public_url
+
+from .models import DavCalendar
 
 
 class URLAuthWidget(MultiWidget):
@@ -17,14 +28,7 @@ class URLAuthWidget(MultiWidget):
     """
 
     def __init__(self):
-        widgets = (
-            URLInput(
-            ),
-            TextInput(
-            ),
-            PasswordInput(
-            )
-        )
+        widgets = (URLInput(), TextInput(), PasswordInput())
         super().__init__(widgets)
 
     def decompress(self, value):
@@ -46,7 +50,7 @@ class URLAuthWidget(MultiWidget):
             if path != "":
                 url += path
             if query != "":
-                url += u"?" + query
+                url += "?" + query
             if fragment != "":
                 url += "#" + fragment
             return [url, user, passwd]
@@ -60,14 +64,19 @@ class URLAuthField(MultiValueField):
         max_lengh = kwargs.pop('max_length')  # TODO use this in validation of the whole field
         required = kwargs.pop('required')  # TODO use this in validation of the whole field
         fields = (
-            URLField(validators=[URLValidator(schemes=['http', 'https'])], help_text="URL", required=True),
+            URLField(
+                validators=[URLValidator(schemes=['http', 'https']), validate_public_url],
+                help_text="URL",
+                required=True,
+            ),
             CharField(required=False, help_text="User"),
             CharField(required=False, help_text="Password", widget=PasswordInput),
         )
         super().__init__(
             # error_messages=error_messages,
             fields=fields,
-            require_all_fields=False, **kwargs
+            require_all_fields=False,
+            **kwargs,
         )
 
     def compress(self, data_list):
@@ -80,18 +89,11 @@ class URLAuthField(MultiValueField):
         parsed = urlsplit(data_list[0])
         if auth:
             host = auth + '@' + parsed.netloc
-            return urlunsplit((
-                parsed.scheme,
-                host,
-                parsed.path,
-                parsed.query,
-                parsed.fragment
-            ))
+            return urlunsplit((parsed.scheme, host, parsed.path, parsed.query, parsed.fragment))
         return parsed.geturl()
 
 
 class DavCalendarForm(ModelForm):
-
     def __init__(self, *args, **kwargs):
         self.db_user: BitpollUser = kwargs.pop('user')
         super(DavCalendarForm, self).__init__(*args, **kwargs)
@@ -102,17 +104,17 @@ class DavCalendarForm(ModelForm):
             'url',
             'name',
         ]
-        field_classes = {
-            'url': URLAuthField
-        }
+        field_classes = {'url': URLAuthField}
 
     def clean(self):
         cleaned_data = super(DavCalendarForm, self).clean()
-        bucket = TokenBucket.get(identifier='calendars_added',
-                                 ref_object=self.db_user,
-                                 max_tokens=settings.CALENDAR_MAX_TOKENS,  # TODO: better name
-                                 fill_rate=settings.CALENDAR_FILL_RATE,
-                                 whatfor=_('adding Calendars'))
+        bucket = TokenBucket.get(
+            identifier='calendars_added',
+            ref_object=self.db_user,
+            max_tokens=settings.CALENDAR_MAX_TOKENS,  # TODO: better name
+            fill_rate=settings.CALENDAR_FILL_RATE,
+            whatfor=_('adding Calendars'),
+        )
         try:
             bucket.consume(1)
         except bucket.TokensExceeded as e:
