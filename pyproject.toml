@@ -5,34 +5,34 @@ description = "A Django application for date and time polls"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "caldav",
-    "django",
-    "django-encrypted-model-fields",
-    "django-friendly-tag-loader",
-    "django-markdownify",
-    "django-pipeline",
-    "django-simple-csp",
-    "django-token-bucket>=0.2.2",
-    "django-widget-tweaks",
-    "icalendar",
+    "caldav~=3.7.0",
+    "django~=6.1.4",
+    "django-encrypted-model-fields~=1.2",
+    "django-friendly-tag-loader~=1.3.2",
+    "django-markdownify~=0.9.7",
+    "django-pipeline~=4.2",
+    "django-simple-csp~=0.5.dev1",
+    "django-token-bucket>=0.2.2,<1",
+    "django-widget-tweaks~=1.6",
+    "icalendar~=7.3",
     "libsasscompiler",
-    "pytz",
-    "urllib3",
+    "pytz>=2026.3",
+    "urllib3~=2.8",
 ]
 
 [project.optional-dependencies]
 production = [
-    "django-auth-ldap",
-    "psycopg2-binary",
-    "sentry-sdk",
-    "simple-openid-connect[django]",
+    "django-auth-ldap~=5.4",
+    "psycopg2-binary~=2.9",
+    "sentry-sdk~=2.68",
+    "simple-openid-connect[django]~=2.5",
     "uwsgi",
 ]
 
 dev = [
     "faker",
-    "model-bakery",
-    "pytest",
+    "model-bakery~=1.25",
+    "pytest~=9.2",
     "pytest-django",
     "pytest-cov",
 ]
@@ -48,19 +48,17 @@ markers = [
 
 [tool.uv]
 package = false
+# Limits transitive dependencies that you don't list directly
+constraint-dependencies = [
+    "python-dateutil<4",
+    "x-wr-timezone<3",
+]
 
 [dependency-groups]
 dev = [
     "faker",
-    "model-bakery",
-    "pytest",
+    "model-bakery~=1.25",
+    "pytest~=9.2",
     "pytest-cov",
     "pytest-django",
 ]
-
-
-
-
-
-
-

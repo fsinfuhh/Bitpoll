@@ -1,6 +1,7 @@
 # customize to your needs
-import re
 import os
+import re
+
 # You must insert your own random value here
 # SECURITY WARNING: keep the secret key used in production secret!
 # see <https://docs.djangoproject.com/en/dev/howto/deployment/checklist/#secret-key>
@@ -75,8 +76,7 @@ PIPELINE_LOCAL = {}
 #HOME_URL_NAME = "Dashboard"
 
 ## Test mail functionality by printing mails to console:
-## EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
+#MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
 ## if the imprint URL is not empty use it as an link to the imprint, else use IMPRINT_TEXT
 #IMPRINT_URL = ""
 #IMPRINT_TEXT = """
