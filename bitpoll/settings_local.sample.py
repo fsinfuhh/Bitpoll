@@ -76,7 +76,7 @@ PIPELINE_LOCAL = {}
 #HOME_URL_NAME = "Dashboard"
 
 ## Test mail functionality by printing mails to console:
-#MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}
+#MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
 ## if the imprint URL is not empty use it as an link to the imprint, else use IMPRINT_TEXT
 #IMPRINT_URL = ""
 #IMPRINT_TEXT = """
