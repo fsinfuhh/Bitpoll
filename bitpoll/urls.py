@@ -14,13 +14,14 @@ Including another URLconf
     2. Import the include() function: from django.conf.urls import url, include
     3. Add a URL to urlpatterns:  url(r'^blog/', include(blog_urls))
 """
+
+import django.conf.urls.i18n
+from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.core.exceptions import ImproperlyConfigured
-from django.urls import include, path, re_path
-from django.contrib import admin
-from django.shortcuts import redirect, render
+from django.shortcuts import render
+from django.urls import include, path
 from django.views.generic.base import RedirectView
-import django.conf.urls.i18n
 
 from bitpoll import settings
 
@@ -29,7 +30,6 @@ urlpatterns = [
     path('', include('bitpoll.base.urls')),
     path('invitations/', include('bitpoll.invitations.urls')),
     path('registration/', include('bitpoll.registration.urls')),
-
     path('i18n/', include(django.conf.urls.i18n)),
     path('admin/', admin.site.urls),
 ]
@@ -58,10 +58,11 @@ if settings.CALENDAR_ENABLED:
 if settings.GROUP_MANAGEMENT:
     urlpatterns += [
         path('groups/', include('bitpoll.groups.urls')),
-        ]
+    ]
 
 if settings.DEBUG and 'debug_toolbar' in settings.INSTALLED_APPS:
     import debug_toolbar
+
     urlpatterns = [
         path('__debug__/', include(debug_toolbar.urls)),
     ] + urlpatterns
@@ -70,9 +71,7 @@ url_prefix = getattr(settings, 'URL_PREFIX', '')
 if url_prefix not in ('', '/', None):
     if not url_prefix.endswith('/'):
         url_prefix += '/'
-    urlpatterns = [
-        path(url_prefix, include(urlpatterns))
-    ]
+    urlpatterns = [path(url_prefix, include(urlpatterns))]
 
 
 def handler500(request):
@@ -86,16 +85,22 @@ def handler500(request):
     event_id = None
     try:
         import sentry_sdk
-        if sentry_sdk.Hub.current.client:
+
+        client = sentry_sdk.get_client()
+        if client.is_active():
             use_sentry = True
-            sentry_dsn = sentry_sdk.Hub.current.client.dsn
+            sentry_dsn = client.dsn
             event_id = sentry_sdk.last_event_id()
     except ImportError:
         pass
 
-    return render(request, '500.html', status=500, context={
-        'use_sentry': use_sentry,
-        'sentry_dsn': sentry_dsn,
-        'event_id': event_id,
-    })
-
+    return render(
+        request,
+        '500.html',
+        status=500,
+        context={
+            'use_sentry': use_sentry,
+            'sentry_dsn': sentry_dsn,
+            'event_id': event_id,
+        },
+    )

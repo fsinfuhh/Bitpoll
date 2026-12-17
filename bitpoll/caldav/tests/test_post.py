@@ -9,7 +9,7 @@ pytestmark = pytest.mark.django_db
 
 @pytest.fixture
 def calendar_data(settings):
-    settings.FIELD_ENCRYPTION_KEY = "this+is+an+example+key+please+generate+one+="
+    settings.FIELD_ENCRYPTION_KEY = "Qa9UYTSKBO3Kzqevj0NLsD2APlSdIonR0cx6ahMJn0c="
     user = baker.make("base.BitpollUser", _fill_optional=True, username="caldav-user")
     calendar = baker.make(
         DavCalendar,
