@@ -1,10 +1,15 @@
+from datetime import timedelta
+from unittest.mock import Mock
+
 import pytest
+from caldav.lib.error import AuthorizationError, ReportError
 from faker import Faker
 from model_bakery import baker
 from django.forms.models import model_to_dict
 from django.urls import reverse
 from django.utils.timezone import now
 
+from bitpoll.base.models import BitpollUser
 from bitpoll.poll.models import Choice, ChoiceValue, Comment, Poll, PollWatch, Vote, VoteChoice
 
 
@@ -194,6 +199,83 @@ def test_choice_value_create_post_creates_value(client, poll):
     assert response.status_code == 302
     created = ChoiceValue.objects.get(poll=poll, title="Maybe")
     assert created.color == "abcdef"
+
+
+@pytest.fixture
+def calendar_vote(client, settings, monkeypatch, poll, choice):
+    settings.CALENDAR_ENABLED = True
+    poll.timezone_name = "UTC"
+    poll.type = "datetime"
+    poll.save()
+    choice.date = now()
+    choice.save()
+    voter = baker.make(BitpollUser, username="voter", is_active=True)
+    client.force_login(voter)
+    baker.make("caldav.DavCalendar", user=voter, name="Work", url="https://work.invalid/")
+    monkeypatch.setattr("bitpoll.caldav.utils.make_dav_client", lambda url: object())
+    calendar = Mock()
+    monkeypatch.setattr("bitpoll.caldav.utils.DavCalendar", Mock(return_value=calendar))
+    return calendar.date_search
+
+
+@pytest.mark.parametrize("failure", [TimeoutError, ReportError, AuthorizationError])
+def test_unavailable_calendar_allows_vote(client, poll, choice, value, calendar_vote, failure):
+    calendar_vote.side_effect = failure
+    url = post_url("poll_vote", poll)
+    response = client.get(url)
+    assert response.status_code == 200
+    assert b"Work" in response.content
+    assert b"conflicts are unknown" in response.content
+    assert response.context_data["choices_matrix_len"] == 1
+
+    response = client.post(url, {str(choice.pk): str(value.pk), "comment": ""})
+    assert response.status_code == 302
+    assert VoteChoice.objects.get(choice=choice).value == value
+    calendar_vote.assert_called_once()
+
+
+def test_calendar_failure_preserves_other_conflicts_and_retries(client, poll, choice, calendar_vote, caplog):
+    voter = BitpollUser.objects.get(username="voter")
+    baker.make("caldav.DavCalendar", user=voter, name="Home", url="https://home.invalid/")
+    event = Mock(data=(
+        "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\n"
+        f"DTSTART:{choice.date:%Y%m%dT%H%M%SZ}\r\n"
+        f"DTEND:{choice.date + timedelta(hours=1):%Y%m%dT%H%M%SZ}\r\n"
+        "SUMMARY:Appointment\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    ))
+    failure = ReportError(url="https://work.invalid/private", reason="private response")
+    calendar_vote.side_effect = [failure, [event], []]
+    url = post_url("poll_vote", poll)
+    response = client.get(url)
+    assert b"conflicts are unknown" in response.content
+    assert b"Appointment" in response.content
+    assert "ReportError" in caplog.text
+    assert "work.invalid" not in caplog.text
+    assert "private response" not in caplog.text
+    assert "Appointment" not in caplog.text
+    assert "https://work.invalid" not in response.content.decode()
+
+    response = client.get(url)
+    assert b"conflicts are unknown" not in response.content
+    assert b"Appointment" in response.content
+    assert calendar_vote.call_count == 3
+
+
+def test_invalid_calendar_response_warns(client, poll, calendar_vote):
+    calendar_vote.return_value = [Mock(data="invalid calendar")]
+    response = client.get(post_url("poll_vote", poll))
+    assert response.status_code == 200
+    assert b"conflicts are unknown" in response.content
+
+
+def test_missing_required_choice_keeps_validation_error(client, poll, calendar_vote):
+    poll.vote_all = True
+    poll.save()
+    calendar_vote.side_effect = TimeoutError
+    response = client.post(post_url("poll_vote", poll), {"comment": ""})
+    assert b"you have to fill all choices" in response.content
+    assert b"conflicts are unknown" in response.content
+    assert not Vote.objects.filter(poll=poll).exists()
 
 
 def test_vote_post_creates_vote_and_votechoice(client, poll, choice, value):

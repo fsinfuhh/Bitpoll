@@ -2,7 +2,7 @@ import logging
 from typing import List
 
 from caldav import Calendar as DavCalendar
-from caldav.lib.error import AuthorizationError
+from caldav.lib.error import AuthorizationError, DAVError
 from django.conf import settings
 from django.contrib import messages
 from django.core.cache import cache
@@ -10,7 +10,7 @@ from django.utils.translation import gettext_lazy
 from icalendar import Calendar
 
 from bitpoll.base.models import BitpollUser
-from bitpoll.caldav.safe_http import UnsafeURL, make_dav_client
+from bitpoll.caldav.safe_http import make_dav_client
 from bitpoll.poll.models import Choice, Poll
 
 logger = logging.getLogger(__name__)
@@ -65,20 +65,24 @@ def get_caldav(choices: List[Choice], current_poll: Poll, user: BitpollUser, req
                                 except Exception:  # noqa: BLE001, S110
                                     # if the sending of the error does fail we ignore it
                                     pass
-                cache.set(cache_key, events_calendar)
             except AuthorizationError:
                 messages.warning(
                     request,
                     gettext_lazy(
-                        'Could not access your calendar "{}" due to an authorization error'.format(calendar_obj.name)
-                    ),
+                        'Authorization failed for calendar "{name}". Scheduling conflicts are unknown for this calendar.'
+                    ).format(name=calendar_obj.name),
                 )
-            except (UnsafeURL, OSError) as e:
-                logger.warning("Calendar %s fetch failed: %s", calendar_obj.id, type(e).__name__)
+            # ValueError includes UnsafeURL and malformed iCalendar responses.
+            except (DAVError, OSError, ValueError) as e:
+                logger.warning("Calendar fetch failed: %s", type(e).__name__)
                 messages.warning(
                     request,
-                    gettext_lazy('Could not access your calendar "{}" due to an error'.format(calendar_obj.name)),
+                    gettext_lazy(
+                        'Could not access calendar "{name}". Scheduling conflicts are unknown for this calendar.'
+                    ).format(name=calendar_obj.name),
                 )
+            else:
+                cache.set(cache_key, events_calendar)
         events += events_calendar
     for choice in choices:
         ev_tmp = []
